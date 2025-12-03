@@ -1,0 +1,50 @@
+<ul class="nav">
+    <li class="nav-item">
+        <button type="button" class="btn bg-info-subtle" (click)="crearTarjetaModal(0)">
+            Agregar tarjeta
+        </button>
+    </li>
+</ul>
+
+<div style="width:90%; margin: 20px auto;">
+    <h1 style="text-align: center;">Lista de Tarjetas</h1>
+    <table style="width:100%; border-collapse: collapse;"> 	
+        <thead>
+            <tr style="background-color: #d1f7f5;">
+                <th scope="col">Número</th>
+                <th scope="col">Empleado</th>
+                <th scope="col">Estatus</th>
+                <th scope="col">Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (card of cards; track $index) {
+                <tr>
+                    <td>{{ card?.number }}</td> 
+                    <td>{{ card.id_empleado }}</td>
+                    <td>{{ card.status }}</td>
+                    <td>
+                        <span>
+                            <button type="button" class="btn btn-outline-primary" (click)="mostrarModal(card.id || 0)">Editar</button>
+                        </span>                             
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<ng-template #contentCards let-modal>
+    <div class="modal-header bg-primary p-3">
+        <h5 class="modal-title text-white" id="modalCardLabel">Tarjeta</h5>
+    </div>
+    <div class="modal-body">
+        <app-form-cards [card]="card" (cerrarModal)="cerrarModal()"/>
+    </div>
+</ng-template>
+
+ <div class="noresult" style="display: none;">
+    <div class="text-center py-4">
+        <i class="ph-magnifying-glass fs-1 text-primary"></i>
+        <h5 class="mt-2">No se encontró ningún resultado</h5>
+    </div>
+</div>

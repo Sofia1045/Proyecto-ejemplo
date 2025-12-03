@@ -1,0 +1,41 @@
+<form [formGroup]="myForm" (ngSubmit)="onSubmit()">
+    <div class="col-xxl-12 col-md-12 mb-3">
+        <label for="number" class="form-label">Numero:</label>
+        <input type="text" class="form-control" name="number" id="number" minlength="12" maxlength="12"
+            formControlName="number" />
+        @if (isValidField('number')) {
+        <div class="alert alert-danger">
+            {{ getFieldError('number') }}
+        </div>
+        }
+
+    </div>
+    <div class="col-xxl-12 col-md-12 mb-3">
+        <label for="status" class="form-label">Estatus:</label>
+        <select type="text" class="form-control" name="status" id="status" formControlName="status">
+            <option value="">Selecciona el estatus de la tarjeta</option>
+            <option value="Vigente">Vigente</option>
+            <option value="Vencido">Vencido</option>
+        </select>
+    </div>
+
+    <div class="col-xxl-12 col-md-12 mb-3">
+        <label for="id_empleado" class="form-label">Empleado:</label>
+        <select type="number" class="form-control" formControlName="id_empleado">
+            <option value="">Selecciona un empleado</option>
+            @for (employee of employeesService.employeesListSignal(); track $index) {
+            <option value={{employee.id}}>{{employee.nombre}}</option>
+            }
+        </select>
+    </div>
+
+    <div class="align-items-center text-center d-flex justify-content-between mb-3">
+        <button type="submit" class="btn btn-primary">{{buttonTitle}}
+        </button>
+        <span class="space"></span>
+        <button type="button" class="btn btn-primary" (click)="cerrar()">
+            Cerrar
+        </button>
+    </div>
+
+</form>

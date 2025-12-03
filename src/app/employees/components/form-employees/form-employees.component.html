@@ -1,0 +1,61 @@
+<form [formGroup]="myForm" (ngSubmit)="onSubmit()">
+    <div class="col-xxl-8 col-md-8 mb-3">
+        <label for="nombre" class="form-label">Nombre:</label>
+        <input 
+            type="text" 
+            class="form-control" 
+            name="nombre" 
+            id="nombre" 
+            maxlength="50" 
+            formControlName="nombre"
+            [ngClass]="{'is-invalid': isValidField('nombre')}" />
+        
+        @if (isValidField('nombre')) {
+        <div class="invalid-feedback">
+            {{ getFieldError('nombre') }}
+        </div>
+        }
+    </div>
+
+    <div class="col-xxl-8 col-md-8 mb-3">
+        <label for="correoInput" class="form-label">Correo:</label>
+        <input
+            type="email"
+            class="form-control"
+            id="correoInput"
+            formControlName="correo"
+            [ngClass]="{'is-invalid': isValidField('correo')}" />
+        
+        @if (isValidField('correo')) {
+        <div class="invalid-feedback">
+            {{ getFieldError('correo') }}
+        </div>
+        }
+    </div>
+
+    <div class="col-xxl-8 col-md-8 mb-3">
+        <label for="telefonoInput" class="form-label">Teléfono:</label>
+        <input
+            type="tel"
+            class="form-control"
+            id="telefonoInput"
+            maxlength="10"
+            formControlName="telefono"
+            [ngClass]="{'is-invalid': isValidField('telefono')}" />
+        
+        @if (isValidField('telefono')) {
+        <div class="invalid-feedback">
+            {{ getFieldError('telefono') }}
+        </div>
+        }
+    </div>
+
+<div class="align-items-center text-center d-flex justify-content-between">
+    <button type="submit" class="btn btn-primary">{{buttonTitle}}
+    </button>
+    <span class="space"></span>
+    <button type="button" class="btn btn-primary" (click)="cerrar()">
+        Cerrar
+    </button>
+</div>    
+</form>

@@ -1,0 +1,54 @@
+<ul class="nav">
+    <li class="nav-item">
+        <button type="button" class="btn bg-info-subtle" (click)="crearEmpleadoModal(0)">
+            Agregar empleado
+        </button>
+    </li>
+</ul>
+
+<div style="width:90%; margin: 20px auto;">
+    <h1 style="text-align: center;">Lista de Empleados</h1>
+    <table style="width:100%; border-collapse: collapse;"> 	
+        <thead>
+            <tr style="background-color: #d1f7f5;">
+                <th scope="col">Nombre</th>
+                <th scope="col">Correo</th>
+                <th scope="col">Teléfono</th>
+                <th scope="col">Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (empleado of empleados; track $index) {
+                <tr>
+                    <td>{{ empleado.nombre }}</td> 
+                    <td>{{ empleado.correo }}</td>
+                    <td>{{ empleado.telefono }}</td>
+                    <td>
+                        <span>
+                            <button type="button" class="btn btn-outline-primary" (click)="mostrarModal(empleado.id || 0)">Editar</button>
+                        </span>
+                        <span class="space"></span>
+                        <span>
+                             <button type="button" class="btn btn-outline-primary" (click)="deleteEmployee(empleado.id)">Borrar</button>
+                        </span>                               
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<ng-template #contentEmpleado let-modal>
+    <div class="modal-header bg-primary p-3">
+        <h5 class="modal-title text-white" id="modalEmpleadoLabel">Empleado</h5>
+    </div>
+    <div class="modal-body">
+        <app-form-employees [empleado]="empleado" (cerrarModal)="cerrarModal()" />
+    </div>
+</ng-template>
+
+ <div class="noresult" style="display: none;">
+    <div class="text-center py-4">
+        <i class="ph-magnifying-glass fs-1 text-primary"></i>
+        <h5 class="mt-2">No se encontró ningún resultado</h5>
+    </div>
+</div>
